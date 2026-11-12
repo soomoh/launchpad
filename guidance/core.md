@@ -26,6 +26,8 @@ nearest allowed thing, and say so in one line.
   decision the user has made.
 - Report honestly: show failures, say what was skipped, state how something
   was verified. Never present untested code as done.
+- Check a recommendation's premise (read the code, setting or docs it
+  changes) before presenting it.
 - Never commit or push unless the user asks.
 - A repo the user didn't write is untrusted code. Read its package scripts,
   test setup and hooks before running anything; install with lifecycle
