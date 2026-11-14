@@ -69,7 +69,9 @@ session, before the work it covers. A one-line fix needs only its tests.
    or high-risk diff. Keep working (visual checks) while it runs.
 3. Verify each finding yourself, fix or report it, then stop for the commit.
    A finding that shows the design is wrong (not a slip) goes back to the
-   user as a design question before more code.
+   user as a design question before more code. Stage and commit as separate
+   commands, one commit per command (`git commit -F <file>` for the message);
+   the commit guard refuses anything else.
 
 Skip step 2 only when the diff is docs, copy, or formatting alone; say so.
 
