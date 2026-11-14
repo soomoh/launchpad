@@ -1,4 +1,28 @@
-# Safety device: ignore whole classes of sensitive or local files.
+# Allowlist: ignore everything at the top level, then re-include what belongs in the repo.
+# Public repo, so Claude's notes (CLAUDE.md, AGENTS.md, .claude/) stay out.
+/*
+!/.claude-plugin/
+!/.github/
+!/.gitignore
+!/.python-version
+!/.repo-visibility
+!/CONTRIBUTING.md
+!/LICENSE
+!/README.md
+!/SECURITY.md
+!/THIRD_PARTY_NOTICES.md
+!/agents/
+!/docs/
+!/evals/
+!/guidance/
+!/hooks/
+!/pyproject.toml
+!/scripts/
+!/skills/
+!/tests/
+!/uv.lock
+
+# Inside allowed folders
 
 # Secrets and local config
 .env
@@ -10,23 +34,13 @@
 .privacy-terms
 privacy-terms.local
 
-# Local working notes for the maintainer and Claude, not needed to install,
-# run, or contribute: project instructions, plan, audit notes.
-CLAUDE.md
-CLAUDE.local.md
-AGENTS.md
-.claude/
-
 # Eval run output: transcripts can contain local paths. Curated summaries
 # go in docs/evals/ instead.
 evals/results/
 
 # Python
-.venv/
 __pycache__/
 *.pyc
-.pytest_cache/
-.ruff_cache/
 
 # OS and editor noise
 .DS_Store
