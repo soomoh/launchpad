@@ -1,6 +1,6 @@
 ---
 name: accessibility-audit
-description: Audit a design or UI file for accessibility — contrast ratios, semantic HTML, keyboard navigation and focus, motion preferences, form labelling, and hit-target size — and fix the problems found. Use whenever accessibility comes up ("run an accessibility check", "is this WCAG compliant", "keyboard nav") and in any pre-ship review. Fans out to parallel review agents, then applies fixes automatically. Invoked by polish-pass.
+description: Accessibility audit and fixes for a design or UI file: contrast, semantic HTML, keyboard and focus, motion, form labels, hit-target size. Use whenever accessibility comes up ("run an accessibility check", "is this WCAG compliant", "keyboard nav") and in any pre-ship review. Fans out to parallel review agents, then applies fixes. Invoked by polish-pass.
 ---
 
 # Accessibility Audit

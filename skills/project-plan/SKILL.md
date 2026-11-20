@@ -1,6 +1,6 @@
 ---
 name: project-plan
-description: Create or update a project's living plan at .claude/PLAN.md — goal, shape and stack, data and privacy posture, trust boundaries, design status, caveats, decisions, and next steps — and surface the caveats and open decisions before building. Use whenever a new project or app starts (even from a one-line idea), a major feature begins, the direction or scope changes, or the user asks to plan, scope, structure, or "figure out how to build" something. Iterative: re-run to update, never regenerate from scratch.
+description: Create or update the project's living plan (.claude/PLAN.md) and settle requirements, success criteria, caveats, and open decisions with the user before building. Use whenever a new project or app starts (even from a one-line idea), a major feature begins, the direction or scope changes, or the user asks to plan, scope, structure, or "figure out how to build" something. Re-run to update; never regenerate from scratch.
 ---
 
 # Project plan — one living document
@@ -24,17 +24,27 @@ anything a stranger needs ends up in the README instead.
 A small task in an established project gets a three-line plan inline in the
 conversation, no file.
 
-## Step 1: Gather, don't interrogate
+## Step 1: Gather the facts, then question the user
 
-Infer what you can from the request, the repo, and existing files. **An
+Facts are your job: anything the request, the repo, the environment, or a
+researcher can answer, look up rather than ask. **An
 existing project often has its plan already, under another name** — `CLAUDE.md`
 or `AGENTS.md`, a README, `docs/PRD.md`, `docs/ROADMAP.md`, `.specs/`, an issue
 list. Read them first and build `PLAN.md` from them: link rather than copy
-anything that is still current, and record contradictions as caveats. Ask only
-what changes the build, and ask it once, as concrete options with a
-recommendation:
+anything that is still current, and record contradictions as caveats.
 
-- What it's for and who uses it; what "working" looks like.
+Decisions are the user's. For a **new project or major feature**, question
+the user in rounds until nothing that changes the build is silently assumed:
+numbered questions, each with your recommended answer and worded so "yes"
+accepts it. Answers that open new questions get another round. Done when
+every topic below has an answer or an accepted default, and the user has
+confirmed what success looks like. Write the plan as soon as purpose, users
+and privacy have answers (from the request or a first round), with the rest
+under Open questions; later rounds refine the written plan. For a change of direction, ask only what
+changes the build, once.
+
+- What it's for and who uses it. **Success**, concretely: the first real
+  thing they will do with it, and what would make them call it a failure.
 - Platform and hard constraints (runtime, hosting, offline, budget).
 - **Private or may go public?** A business or personal site is usually
   private; a tool or library may be published. Recommend one; it decides the
@@ -74,7 +84,9 @@ Keep it scannable — bullets over prose, a screen or two at most. Sections:
    plan, what is harder than it looks, what the user may not expect (cost,
    licensing, platform limits, data loss on schema change). Ranked.
 7. **Decisions** — one line each: decision, alternatives, why. These stop
-   future sessions re-litigating settled questions.
+   future sessions re-litigating settled questions. Record one when it is
+   hard to reverse, surprising without context, or the result of a real
+   trade-off.
 8. **Verified facts** — recurring questions about the code's behaviour,
    answered in one line each, stamped with the commit checked and the files
    the answer depends on, config and data included:
@@ -83,7 +95,9 @@ Keep it scannable — bullets over prose, a screen or two at most. Sections:
    re-verify, then update the line and its stamp.
 9. **Open questions** — decisions that are the user's, with a recommendation.
 10. **Next steps** — phased, each phase a usable increment that ends green
-   (tests + a real run). Tag tasks by tier where delegation pays:
+   (tests + a real run): a thin path through every layer, sized to one fresh
+   session. When the code resists the change, the phase opens with the
+   refactor that makes it easy. Tag tasks by tier where delegation pays:
    `[researcher]`, `[implementer]`, `[tester]`, or Tier 0 tooling; default is
    inline.
 

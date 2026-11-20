@@ -1,6 +1,6 @@
 ---
 name: polish-pass
-description: Last gate before a design reaches stakeholders or ships — four parallel reviews (accessibility, AI-slop, hierarchy/rhythm, interaction states), then fixes for whatever they turn up. Run it ahead of any handoff, when the user says "polish this", "is this ready to ship", "review before I send it", or when hierarchy or spacing feels off, or interaction states need checking. Also holds the hierarchy/rhythm and interaction-states checklists.
+description: Last gate before a design reaches stakeholders or ships: four parallel reviews (accessibility, AI-slop, hierarchy and rhythm, interaction states), then fixes. Use ahead of any handoff, when the user says "polish this", "is this ready to ship", "review before I send it", or when hierarchy, spacing, or interaction states feel off. Holds the hierarchy/rhythm and interaction-states checklists.
 ---
 
 # Polish Pass — end-of-design quality gate

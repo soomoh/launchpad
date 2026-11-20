@@ -1,6 +1,6 @@
 ---
 name: security
-description: Gateway for security-sensitive work — carries the non-negotiable boundary rules (what to always do, what needs human approval, what never to do), the red flags, and routes to threat modelling, OWASP prevention patterns, supply-chain hygiene, and LLM/AI security. Invoke when building anything that accepts user input, implements auth, stores or transmits sensitive data, integrates external APIs, adds file uploads or webhooks, handles payments or PII, calls an LLM, or when the user asks to harden, audit, or security-review code.
+description: Gateway for security-sensitive work: the boundary rules (always, ask first, never), red flags, and routes to threat modelling, OWASP patterns, supply chain, and LLM security. Invoke when building anything that accepts user input, implements auth, stores or transmits sensitive data, integrates external APIs, adds file uploads or webhooks, handles payments or PII, calls an LLM, or when the user asks to harden, audit, or security-review code.
 ---
 
 # Security — boundary rules and routing

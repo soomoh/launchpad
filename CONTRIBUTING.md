@@ -36,6 +36,13 @@ To try your changes in a real session without installing:
 claude --plugin-dir /path/to/launchpad
 ```
 
+## What gets added
+
+Every change starts from a failure seen in a real session: what was asked,
+what Claude did, what should have happened. A hypothetical improvement waits
+until it happens. Prefer sharpening an existing skill to adding a new one;
+a new skill needs a job no existing skill can take on.
+
 ## Rules that keep it working
 
 - Refer to skills and agents by their full name, `launchpad:<name>`. A bare

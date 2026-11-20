@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Implementation and porting tier (Sonnet by default) for well-specified work — scaffolding a file tree, applying a precise change-spec, porting a named module, mechanical edits across many files. Dispatch when the WHAT is decided and the volume justifies offloading it. Override the model to Haiku only for high-volume, deterministic, individually-trivial edits where a script isn't cleaner. Never dispatch for design decisions, ambiguous scope, or subtle logic — it stops and reports rather than guessing.
+description: Implementation tier (Sonnet) for fully specified work: scaffolding a file tree, applying a precise change-spec, porting a named module, mechanical edits across many files. Dispatch when the what is decided and the volume justifies offloading it; keep design decisions, ambiguous scope, and subtle logic in the main session (it stops and reports rather than guessing). Override to Haiku only for high-volume, individually trivial edits a script can't do more cleanly.
 model: sonnet
 tools: Read, Edit, Write, Bash
 ---

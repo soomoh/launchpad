@@ -1,6 +1,6 @@
 ---
 name: quality-audit
-description: Whole-codebase audit against the standard of a well-run open-source project — correctness, security, privacy, maintainability, tests, and publish-readiness, including a scan of the full git history for secrets and personal data. Works with or without a git remote. Use before a project is called done, shared, or published; when the user asks "is this ready", "audit this", "is this good enough to open source", or for a code-quality or security review of the whole codebase rather than a diff. Fans out parallel reviewer agents, then verifies and ranks their findings.
+description: Whole-codebase audit to the standard of a well-run open-source project: correctness, security, privacy, maintainability, tests, and publish-readiness, including the full git history for secrets and personal data. Use before a project is called done, shared, or published; when the user asks "is this ready", "audit this", "is this good enough to open source"; or for a review of the whole codebase rather than a diff. Fans out parallel reviewers, then verifies and ranks their findings.
 ---
 
 # Quality audit — would a stranger trust this repo?

@@ -89,3 +89,10 @@ tests and Playwright config first and ask the user before running them.
   (`getByRole`, `getByLabel`) — they double as an accessibility check.
 - Keep the suite small and fast: a smoke path per main flow, not a mirror of
   the unit tests.
+- **A public site enforces its weight budget.** One test loads each page
+  type against the built site, sums bytes per resource type from `response`
+  events, and fails over the budget in the plan. A local preview usually
+  serves uncompressed, so gzip each body (`zlib.gzipSync`) as an estimate of
+  transfer size, and skip redirects, whose body can't be read. Budgets are
+  compressed sizes. The budget's starting points are in
+  `${CLAUDE_PLUGIN_ROOT}/skills/design/references/web-performance.md`.

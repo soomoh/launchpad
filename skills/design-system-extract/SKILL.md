@@ -1,6 +1,6 @@
 ---
 name: design-system-extract
-description: Pull design tokens — color, typography, spacing, radii, shadow — out of a brand reference, existing codebase, live site, or screenshots, and write them to a structured tokens file (tokens.css, tokens.ts, tokens.json, or a Tailwind config extension). Use when the user says "extract tokens", "give me a tokens file", "match our existing design", or when new design work has to fit an existing visual language. Called by the design gateway when a brand or codebase already exists.
+description: Extract design tokens (color, typography, spacing, radii, shadow) from a brand reference, codebase, live site, or screenshots into a tokens file (CSS, TS, JSON, or a Tailwind extension). Use when the user says "extract tokens", "give me a tokens file", "match our existing design", or when new design work has to fit an existing visual language. Called by the design gateway when a brand or codebase already exists.
 ---
 
 # Design System Extract

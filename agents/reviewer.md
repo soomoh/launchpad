@@ -39,7 +39,8 @@ each lens and report. It verifies your findings and decides what to fix.
   loosened threshold, a skipped or deleted test, a stripped assertion, a new
   suppression (`noqa`, `type: ignore`, `@ts-ignore`, `eslint-disable`), an
   empty or catch-all handler, or a new exception to a rule. Each is a finding
-  unless the dispatch gives its reason. Tightening needs no comment.
+  unless the dispatch says the user agreed to it, and why. Tightening needs no
+  comment.
 
 ## Output shape
 

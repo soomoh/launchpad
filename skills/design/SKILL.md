@@ -1,6 +1,6 @@
 ---
 name: design
-description: Gateway and single authority for all visual and UI/UX work — establishes or reads the project's brand (tokens file + .claude/DESIGN.md), carries the design judgment (subject-grounded direction, hierarchy, no-filler content, one primary action, avoiding AI tells), and routes to the specialist skills. Invoke at the start of any UI, frontend, or visual request before writing markup or styles: landing pages, app screens, components, prototypes, decks, wireframes, design tokens, brand guidelines, restyling, "make this look good", or reviewing existing UI quality or accessibility.
+description: Gateway for all visual and UI/UX work: establishes or reads the project's brand (tokens file + .claude/DESIGN.md), carries the design judgment, and routes to the specialist skills. Invoke at the start of any UI, frontend, or visual request before writing markup or styles: landing pages, app screens, components, prototypes, decks, wireframes, design tokens, brand guidelines, restyling, web performance, "make this look good", or reviewing existing UI quality or accessibility.
 ---
 
 # Design — the brand, the judgment, the routing
@@ -136,6 +136,10 @@ fighting over the same margin is the usual cause of inconsistent section
 spacing. Prototypes must actually interact. Persist what the user would hate
 to lose on reload. Write canonical HTML. Where it fits the brief, use what the
 platform can do: `oklch()`, view transitions, scroll-driven animation.
+
+Speed is part of the design. Before building or reviewing a public page or
+site, read `references/web-performance.md`: a weight budget, the first
+screen, lazy below the fold, and how to make one bold visual cheap.
 
 Critique your own output visually when you can — a screenshot (Chrome tools)
 catches what reading the CSS does not.

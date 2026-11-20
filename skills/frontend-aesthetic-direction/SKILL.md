@@ -1,6 +1,6 @@
 ---
 name: frontend-aesthetic-direction
-description: Establish a project's brand from nothing — commit to a concrete, subject-grounded aesthetic direction (typography, color, density, radius/shadow, component style, imagery, motion, voice), check it against the brief for generic defaults, and record it as a tokens file plus .claude/DESIGN.md brand guidelines. Use before any greenfield hi-fi work, when the user says "no brand yet", "pick a look", "define the brand", "what should this feel like", or when designs keep drifting generic. Invoked by the design gateway when no brand exists.
+description: Establish a brand from nothing: commit to a subject-grounded aesthetic direction, check it against the brief for generic defaults, and record it as a tokens file plus .claude/DESIGN.md. Use before any greenfield hi-fi work, when the user says "no brand yet", "pick a look", "define the brand", "what should this feel like", or when designs keep drifting generic. Invoked by the design gateway when no brand exists.
 ---
 
 # Frontend aesthetic direction — a brand from nothing

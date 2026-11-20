@@ -1,6 +1,6 @@
 ---
 name: ai-slop-check
-description: Detect and fix what makes a design read as generic AI output — the house-style clusters (warm editorial, dark acid-accent, broadsheet, SaaS card kit), template chrome (eyebrow labels, middle-dot meta, numbered markers, arrows, mono captions), default fonts and palettes, untraceable colors, off-scale spacing, scattered motion, and templated copy. Use when output risks looking templated ("looks AI-generated", "remove the slop", "make this feel intentional"), after any greenfield hi-fi build, and as part of polish-pass.
+description: Find and fix what makes a design read as generic AI output: house styles, template chrome, default fonts and palettes, untraceable colors, off-scale spacing, scattered motion, templated copy. Use when output risks looking templated ("looks AI-generated", "remove the slop", "make this feel intentional"), after any greenfield hi-fi build, and as part of polish-pass.
 ---
 
 # AI slop check
