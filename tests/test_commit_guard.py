@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -78,6 +79,46 @@ def test_quoted_mention_of_git_commit_is_treated_as_a_commit(repo):
     assert commit_guard.check_command("echo 'git commit later'", repo) is None
     stage(repo, "leak.py", f'token = "{FAKE_TOKEN}"\n')  # pragma: allowlist secret
     assert commit_guard.check_command("echo 'git commit later'", repo) is not None
+
+
+NOTE_MENTIONING_COMMIT = """cat > notes.md <<'EOF'
+Stage with git add app.py, then run git commit -F msg.txt in its own command.
+EOF"""
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        NOTE_MENTIONING_COMMIT,
+        NOTE_MENTIONING_COMMIT.replace("notes.md", '"$TMPDIR/notes.md"'),
+        NOTE_MENTIONING_COMMIT.replace("cat > notes.md", "tee -a /tmp/x/notes.md"),
+    ],
+)
+def test_heredoc_note_that_mentions_a_commit_is_not_a_commit(repo, command):
+    stage(repo, "leak.py", f'token = "{FAKE_TOKEN}"\n')  # pragma: allowlist secret
+    assert commit_guard.check_command(command, repo) is None
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "bash <<'EOF'\ngit commit -m x\nEOF",
+        "cat <<'EOF' | sh\ngit commit -m x\nEOF",
+        "cat > c.sh <<'EOF'\ngit commit -m x\nEOF\n./c.sh",
+        "eval \"$(cat <<'EOF'\ngit commit -m x\nEOF\n)\"",
+        "sh<<'EOF'\ngit commit -m x\nEOF",
+        "'sh' <<'EOF'\ngit commit -m x\nEOF",
+        "S=bash; $S <<'EOF'\ngit commit -m x\nEOF",
+        "python3 - <<'EOF'\nimport os; os.system('git commit -m x')\nEOF",
+        "git -c alias.z='!sh' z <<'EOF'\ngit commit -m x\nEOF",
+        "cat > n.md <<'EOF' | sh\ngit commit -m x\nEOF",
+        "cat > n.md <<'EOF'\ngit commit -m x\nEOF\nsh n.md",
+    ],
+)
+def test_heredoc_a_shell_could_run_is_still_checked(repo, command):
+    """The catastrophic case: a real commit hidden in a heredoc must not skip the scan."""
+    stage(repo, "leak.py", f'token = "{FAKE_TOKEN}"\n')  # pragma: allowlist secret
+    assert commit_guard.check_command(command, repo) is not None
 
 
 def test_clean_commit_is_allowed(repo):
@@ -151,6 +192,26 @@ def test_short_terms_are_ignored(repo):
     write(repo, ".privacy-terms", "ab\n")
     stage(repo, "about.md", "ab ab ab\n")
     assert commit_guard.check_command("git commit -m x", repo) is None
+
+
+def test_missing_terms_file_is_silent(repo, capsys):
+    commit_guard.personal_terms(repo)
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("kind", ["directory", "masked", "not utf-8"])
+def test_unreadable_terms_file_warns_instead_of_passing_silently(repo, capsys, monkeypatch, kind):
+    path = repo / ".privacy-terms"
+    if kind == "directory":  # read_text raises an OSError other than not-found
+        path.mkdir()
+    elif kind == "masked":  # how a sandbox read-deny looks: the file is replaced by /dev/null
+        path = Path(os.devnull)
+        monkeypatch.setattr(commit_guard, "TERM_FILES", [path])
+    else:
+        path.write_bytes(b"\xff\xfe bad")
+    commit_guard.personal_terms(repo)
+    err = capsys.readouterr().err
+    assert "could not read" in err and str(path) in err
 
 
 def test_add_and_commit_in_one_command_is_refused(repo):

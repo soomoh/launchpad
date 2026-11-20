@@ -10,8 +10,8 @@ living plan per project instead of a stack of specs, and front-loads the
 caveats so they are decided before code depends on them.
 
 The plan lives at **`.claude/PLAN.md`** in the project root. It is a working
-document for you and the user, not a deliverable: it stays out of git in a
-public repo (see Step 3), and
+document for you and the user, not a deliverable: it stays out of git in
+every repo, public or private (see Step 3), and
 anything a stranger needs ends up in the README instead.
 
 ## When it runs
@@ -92,9 +92,9 @@ Keep it scannable — bullets over prose, a screen or two at most. Sections:
 Before the first source file:
 
 - `.gitignore` from `references/gitignore.template`, trimmed to the stack, plus
-  the project's own data paths from section 3. For a **private** repo, replace
-  its local-notes block with `.claude/settings.local.json`, so Claude's notes
-  are committed and backed up.
+  the project's own data paths from section 3. Its local-notes block applies
+  to every repo, public or private: notes are never committed, so they need a
+  backup outside git.
 - `.env.example` with placeholder values for any configuration.
 - `LICENSE` — MIT for a public repo unless the user says otherwise; none for a
   private one.
@@ -114,8 +114,11 @@ Before the first source file:
 Once the stack exists and something runs, write the project's `CLAUDE.md`:
 commands, architecture that spans files, invariants, and pointers to
 `.claude/PLAN.md` and the brand docs — under ~100 lines, never restating the
-user's global rules. It is gitignored in a public repo and committed in a
-private one; either way,
+user's global rules. At either visibility it is committed only while it is
+fact-free: nothing about the user, their machines, accounts, hosts or
+services. Facts go in a gitignored file it links (such as `CLAUDE.local.md`);
+if it can't be kept fact-free, gitignore it. The plan, threat model,
+decisions and other notes always stay local. Either way,
 anything a person setting the project up needs (setup, commands, how to
 contribute) goes in the README too. Keep both current when commands or
 structure change.

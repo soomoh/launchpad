@@ -39,10 +39,10 @@ The outcome is always the same pair:
   the stack consumes (CSS custom properties, Tailwind theme, TS export).
   Committed: it is code, and the app doesn't build without it.
 - **`.claude/DESIGN.md`** — the brand guidelines, citing the tokens file rather
-  than copying its numbers. Like Claude's other notes, it is local in a public
-  repo and committed in a private one. If the
-  user wants brand guidelines other people will use (an agency's brand for
-  every surface), put them in `docs/` instead. Sections:
+  than copying its numbers. Like Claude's other notes, it stays local
+  (gitignored) in every repo, public or private. If the user wants brand
+  guidelines other people will use (an agency's brand for every surface), put
+  them in `docs/` instead. Sections:
   1. Principles — three adjectives and 3–5 lines on the visual and
      interaction stance, drawn from the subject and audience.
   2. Source of truth — the tokens file path and how the code consumes it.
@@ -166,7 +166,7 @@ Skills chain. Greenfield: `launchpad:frontend-aesthetic-direction` → (`launchp
 build → `launchpad:polish-pass`. Brand-aware: `launchpad:design-system-extract` →
 `launchpad:generate-variations` → build → `launchpad:polish-pass`.
 
-**Precedence:** the project's committed tokens and `.claude/DESIGN.md` beat every
+**Precedence:** the project's tokens file and `.claude/DESIGN.md` beat every
 default in any skill file, including the scales in `design-tokens.md`.
 
 ## Boundaries

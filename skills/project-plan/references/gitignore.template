@@ -17,13 +17,13 @@ data/
 *.sqlite
 *.sqlite3
 
-# Local working notes for you and Claude, not needed to build or run: project
-# instructions, plan, brand notes, threat model, audit. Shared Claude Code
-# config (.claude/settings.json, agents, skills) stays committable.
-# PRIVATE repos: keep only the last two lines, so the notes are backed up.
-CLAUDE.md
-AGENTS.md
+# Local working notes for you and Claude, not needed to build or run: plan,
+# brand notes, threat model, audit, decisions. Never committed, public or
+# private; back them up outside git. Files that make the repo work (CLAUDE.md,
+# AGENTS.md, .claude/settings.json, agents, skills) are committable only while
+# fact-free; put facts in CLAUDE.local.md, or ignore the file here.
 .claude/*.md
+!.claude/CLAUDE.md
 CLAUDE.local.md
 .claude/settings.local.json
 

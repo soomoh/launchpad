@@ -72,6 +72,15 @@ GIT_ADD = re.compile(rf"\bgit\b{GLOBAL_OPTS}\s+add(?=$|[\s;&|)])")
 # A commit in command position: at the start, or after a separator or line break.
 COMMAND_COMMIT = re.compile(rf"(?:^|[;&|({{\n])\s*git\b{GLOBAL_OPTS}\s+commit(?=$|[\s;&|)])")
 HEREDOC_START = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n")
+# A line that only writes a heredoc to a file: `cat > notes.md <<'EOF'`, `tee -a "$D/x"
+# <<EOF`. An allowlist on purpose: anything else (a pipe, `$(`, an interpreter, an alias)
+# could run the body, so its `git commit` text is scanned as a possible commit.
+WRITE_TARGET = r"""(?:"(?:[\w./~+-]|\$\{?\w+\}?)+"|(?:[\w./~+-]|\$\{?\w+\}?)+)"""
+HEREDOC_OP = r"""<<-?\s*(['"]?)\w+\1"""
+PLAIN_WRITE = re.compile(
+    rf"\s*(?:cat|tee(?:\s+-a)?(?:\s+{WRITE_TARGET})?)"
+    rf"(?:\s*>>?\s*{WRITE_TARGET})?\s*{HEREDOC_OP}(?:\s*>>?\s*{WRITE_TARGET})?\s*"
+)
 QUOTED = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
 GIT_DIR_FLAG = re.compile(r"\bgit\s+-C\s+(\"[^\"]+\"|'[^']+'|\S+)")
 LEADING_CD = re.compile(r"^\s*cd\s+(\"[^\"]+\"|'[^']+'|\S+)\s*(&&|;)")
@@ -94,14 +103,29 @@ class Line(NamedTuple):
 
 
 def personal_terms(root: Path) -> set[str]:
-    """Lowercased private terms: the home directory path plus the TERM_FILES entries."""
+    """Lowercased private terms: the home directory path plus the TERM_FILES entries.
+
+    A terms file that exists but can't be read is skipped with a one-line warning on
+    stderr naming it, instead of being treated as absent.
+    """
     terms = {str(Path.home())}
     for term_file in TERM_FILES:
         path = term_file if term_file.is_absolute() else root / term_file
         try:
+            # A sandbox read-deny swaps the file for /dev/null, which reads as empty, not an error.
+            if path.is_char_device():
+                raise OSError(f"{path} is masked (a device, not a file)")
             terms.update(path.read_text(encoding="utf-8").splitlines())
-        except OSError:
+        except (FileNotFoundError, NotADirectoryError):
             continue  # an absent terms file is normal, not an error
+        except (OSError, UnicodeDecodeError) as err:
+            # A decode error's message quotes a byte of the file; name the problem instead.
+            reason = "not UTF-8" if isinstance(err, UnicodeDecodeError) else err
+            print(
+                f"commit guard: warning: could not read {path} ({reason}); "
+                "its terms were not checked",
+                file=sys.stderr,
+            )
     cleaned = (t.strip().lower() for t in terms)
     return {t for t in cleaned if len(t) >= MIN_TERM_CHARS and not t.startswith("#")}
 
@@ -295,6 +319,16 @@ def without_heredoc_bodies(text: str) -> str:
     return text
 
 
+def commit_text(command: str) -> str:
+    """`command` as the commit checks read it: heredoc bodies dropped only when every line
+    is a plain heredoc write, so a note that mentions `git commit` isn't taken for one."""
+    stripped = without_heredoc_bodies(command)
+    lines = [line for line in stripped.splitlines() if line.strip()]
+    if lines and all(PLAIN_WRITE.fullmatch(line) for line in lines):
+        return stripped
+    return command
+
+
 def commits_in(command: str) -> int:
     """How many `git commit` commands `command` runs, ignoring heredoc bodies and quoted
     text, so a message or a written file that mentions `git commit` isn't counted.
@@ -304,6 +338,7 @@ def commits_in(command: str) -> int:
 
 def check_command(command: str, cwd: Path) -> str | None:
     """Hook decision for one Bash command: None to allow, or the reason to block."""
+    command = commit_text(command)
     commit = GIT_COMMIT.search(command)
     if commit is None:
         return None
@@ -317,8 +352,9 @@ def check_command(command: str, cwd: Path) -> str | None:
     # Several heredoc commits chained with `&& \` have lost their subject lines.
     if commits_in(command) > 1:
         return (
-            "commit guard: make one commit per command. Write each message to a file "
-            "and run `git commit -F <file>`."
+            "commit guard: make one commit per command. Write each message to its own new "
+            "file (from `mktemp`, or in your scratchpad directory) and run "
+            "`git commit -F <that file>`."
         )
     try:
         root = Path(git(repo_root_for(command, cwd), "rev-parse", "--show-toplevel").strip())

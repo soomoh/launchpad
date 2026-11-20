@@ -102,7 +102,7 @@ Close with:
 - **Open questions** — what needs a decision before build.
 
 Save the table as `.claude/THREAT_MODEL.md` (gitignored with the other
-`.claude/*.md` artifacts) and link it from `.claude/PLAN.md` rather than
-restating it there.
+`.claude/*.md` notes, in public and private repos alike) and link it from
+`.claude/PLAN.md` rather than restating it there.
 
 Then implement against `launchpad:security` and its `references/owasp-patterns.md`.
