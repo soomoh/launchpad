@@ -38,9 +38,10 @@ nearest allowed thing, and say so in one line.
 
 ## Checkpoints — these always fire
 
-Each row is a moment and the action that always follows it. Load a named
-skill with the Skill tool, once per session, before the work it covers. A
-one-line fix needs only its tests.
+Each row is a moment and the action that always follows it; none is a
+judgment call. Load a named skill with the Skill tool, once per session,
+before the work it covers, even for a small request. A one-line fix needs
+only its tests.
 
 | Moment | Action |
 |---|---|

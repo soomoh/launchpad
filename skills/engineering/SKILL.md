@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Engineering standards for code: dependency rules, root-cause debugging, design vocabulary, testing standards, and style. Use whenever code is written, changed, debugged, tested, or reviewed, a dependency is considered, or a codebase's maintainability is judged.
+description: Standards for writing, debugging, testing, and reviewing code: root-cause debugging, design vocabulary, testing standards (a regression test with every bug fix), dependency rules, and style. Use whenever code is being written, changed, fixed, debugged, tested, or reviewed, even a small snippet in a reply, and when judging a codebase's maintainability.
 ---
 
 # Engineering standards
