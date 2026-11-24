@@ -34,6 +34,10 @@ In Claude Code, run:
 If that command isn't recognised, update Claude Code (`claude update`) and try
 again.
 
+Optional: so Claude can read web pages that are built in the browser, install
+[uv](https://docs.astral.sh/uv/) and run `uvx playwright@1.64.0 install
+chromium` once. Everything else works without it.
+
 ## Get started
 
 1. Run the setup once:
