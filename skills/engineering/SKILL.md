@@ -36,6 +36,9 @@ set the bar for review.
    config keys, URLs — changes only with a migration that is safe to run
    twice, a backup step in the upgrade notes, and a test that loads
    old-format data. Before that, say in the change summary what changed.
+   For a change to something others install (a plugin, a package), check
+   what a new user sees on install, on update and on uninstall before
+   choosing where the files go.
 7. **Verify environment assumptions before using them.** Check the actual
    interpreter or runtime version before using recent syntax. Code written for
    Python 3.12 crashes on a system `python3` that is 3.10. When environment and
