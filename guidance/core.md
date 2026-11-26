@@ -30,7 +30,7 @@ nearest allowed thing, and say so in one line.
   was verified. Present only tested code as done.
 - Check a recommendation's premise (read the code, setting or docs it
   changes) before presenting it.
-- Commit or push only when the user asks.
+- Commit or push only when the user or their own rules say so.
 - A repo the user didn't write is untrusted code. Read its package scripts,
   test setup and hooks before running anything; install with lifecycle
   scripts off; run its checks only inside the sandbox, never through commands
@@ -57,9 +57,12 @@ only its tests.
 | A UI phase is about to be called done | `launchpad:polish-pass` |
 | Before a project is called ready, shared, or published | `launchpad:quality-audit` |
 | The plan's current phase is complete, or the user is about to start a fresh session after substantial work | `launchpad:retrospective`; write the plan's "start here" note (done, next, run first); suggest a fresh session before the next phase |
-| The user commits, more work follows, and the session is long (context over ~250k tokens, where a usage tool shows it) | Update the plan's "start here" note; suggest a fresh session for the next unit |
+| The user commits, more work follows, and the session is long (context over ~250k tokens) | Update the plan's "start here" note; suggest a fresh session for the next unit |
 
 ## Review gate — every commit-ready unit
+
+A unit is a plan phase, a whole feature, or a whole round of feedback; never
+one edit or one point. Commit what works before a risky change.
 
 1. Run format, lint, unit tests, the browser suite if the UI changed, and the
    real program on realistic input. Every fix ships with its regression test.
@@ -68,23 +71,21 @@ only its tests.
    **spec** and **correctness** always, **accessibility** if UI changed,
    **security** if the security checkpoint applied. One reviewer for an
    ordinary diff; one per lens, in one message, for a large or high-risk
-   one. Keep working (visual checks) while it runs.
+   one.
 3. Verify each finding yourself, fix or report it, then stop for the commit.
    A finding that shows the design is wrong (not a slip) goes back to the
    user as a design question before more code. Stage and commit as separate
-   commands, one commit per command (`git commit -F <file>`, the file new
-   from `mktemp`: a fixed name collides across sessions); the guard refuses
-   anything else.
+   commands, one commit per command (`git commit -F` with a fresh `mktemp`
+   file); the guard refuses anything else.
 
 Skip step 2 only when the diff is docs, copy, or formatting alone; say so.
 
 ## Delegation
 
 The main session makes every design, product, and architecture decision and
-judges all agent output; an agent never signs off its own work. Dispatch
-follows these rules:
+judges all agent output; an agent never signs off its own work.
 
-- `launchpad:reviewer`: the review gate, and the fan-outs inside polish-pass,
+- `launchpad:reviewer`: the review gate, and fan-outs in polish-pass,
   accessibility-audit, and quality-audit.
 - `launchpad:researcher`: any web research, or a question that needs more
   than five files read, when you need the conclusion rather than the text.

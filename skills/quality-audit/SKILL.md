@@ -73,7 +73,7 @@ after another and say so in one line.
 6. **Publish readiness**, judged against the intended audience (ask if it
    isn't clear; assume public when unsure) — README the intended reader can
    follow (run the quickstart mentally against the repo), one authoritative
-   lockfile, `.gitignore` in safety-device shape, no TODO-shaped
+   lockfile, `.gitignore` in allowlist shape, no TODO-shaped
    placeholders. CI, where it exists, runs the local commands, fails on lint
    warnings, has read-only `permissions`, and SHA-pins third-party actions.
    If a released version exists, changes since then to the plan's stable

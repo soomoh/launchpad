@@ -1,6 +1,46 @@
-# Safety device first: secrets, personal data, and assistant artifacts.
-# Ignore whole classes; re-allow only templates and synthetic fixtures.
+# Allowlist: ignore everything at the top level, then re-allow what the repo
+# tracks with one `!` line per path. A new file stays out until someone decides
+# it belongs, so secrets, data, notes and stray tool output never slip in.
+/*
+!/.gitignore
 
+# Every repo: uncomment what exists.
+# !/README.md
+# !/LICENSE
+# !/SECURITY.md
+# !/.env.example
+# !/.github/
+
+# Source, tests and config: one line per folder or file this project has.
+# !/src/
+# !/tests/
+# !/scripts/
+
+# Python
+# !/pyproject.toml
+# !/uv.lock
+# !/.python-version
+
+# Node
+# !/package.json
+# !/package-lock.json
+# !/tsconfig.json
+# !/eslint.config.js
+
+# Claude files that make the repo work, only while fact-free (no personal
+# details, machines, accounts or services); put facts in CLAUDE.local.md,
+# which stays ignored. Notes (plan, brand notes, threat model, audit,
+# decisions) are never committed, public or private: back them up outside git.
+# The .claude/ lines work only together and in this order.
+# !/CLAUDE.md
+# !/AGENTS.md
+# !/.claude/
+# /.claude/*
+# !/.claude/settings.json
+# !/.claude/agents/
+# !/.claude/skills/
+
+# Inside allowed folders: classes that must never be tracked anywhere.
 # Secrets and local config
 .env
 .env.*
@@ -10,34 +50,22 @@
 *.p12
 .privacy-terms
 
+# Local notes and settings, even if .claude/ is re-allowed carelessly
+.claude/*.md
+.claude/settings.local.json
+CLAUDE.local.md
+
 # Personal and real data (add this project's data paths here)
-data/
 *.db
 *.db-journal
 *.sqlite
 *.sqlite3
 
-# Local working notes for you and Claude, not needed to build or run: plan,
-# brand notes, threat model, audit, decisions. Never committed, public or
-# private; back them up outside git. Files that make the repo work (CLAUDE.md,
-# AGENTS.md, .claude/settings.json, agents, skills) are committable only while
-# fact-free; put facts in CLAUDE.local.md, or ignore the file here.
-.claude/*.md
-!.claude/CLAUDE.md
-CLAUDE.local.md
-.claude/settings.local.json
-
-# Python
-.venv/
+# Build and cache output
 __pycache__/
 *.pyc
-.pytest_cache/
-.ruff_cache/
-
-# Node
 node_modules/
 dist/
-.astro/
 
 # OS and editor noise
 .DS_Store

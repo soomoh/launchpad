@@ -50,7 +50,8 @@ set the bar for review.
    period, row counts, totals). Answer behaviour questions with it, not
    ad-hoc scripts. Make it a plain `node`/`tsx`/`python` script: Vitest
    swallows console output, and test runners only pick up their configured
-   paths.
+   paths. A check piped through tail/grep reports the pipe's exit status,
+   not the check's: use `set -o pipefail` or grep the output for failures.
 9. **One command to run it.** Anything someone else installs or runs ships
    with a single install-and-run command and a commented sample config:
    every key, its default, and when to change it. The README opens with what

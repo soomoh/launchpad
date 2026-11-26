@@ -105,10 +105,10 @@ Keep it scannable — bullets over prose, a screen or two at most. Sections:
 
 Before the first source file:
 
-- `.gitignore` from `references/gitignore.template`, trimmed to the stack, plus
-  the project's own data paths from section 3. Its local-notes block applies
-  to every repo, public or private: notes are never committed, so they need a
-  backup outside git.
+- `.gitignore` from `references/gitignore.template`: add a `!` line for each
+  tracked path, plus the project's own data paths from section 3. Its notes
+  rules apply to every repo, public or private: notes are never committed,
+  so they need a backup outside git.
 - `.env.example` with placeholder values for any configuration.
 - `LICENSE` — MIT for a public repo unless the user says otherwise; none for a
   private one.
